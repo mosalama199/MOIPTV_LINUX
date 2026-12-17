@@ -21,21 +21,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libssl-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
 
-      - name: Ensure app icon exists
-        run: |
-          mkdir -p src-tauri/icons
-          if [ ! -f src-tauri/icons/icon.png ]; then
-            python3 -c '
-import struct, zlib
-def png(w, h, r, g, b, a=255):
-    def c(t, d): return struct.pack("!I", len(d)) + t + d + struct.pack("!I", zlib.crc32(t + d) & 0xffffffff)
-    ihdr = struct.pack("!IIBBBBB", w, h, 8, 6, 0, 0, 0)
-    raw = (b"\x00" + bytes([r, g, b, a]) * w) * h
-    return b"\x89PNG\r\n\x1a\n" + c(b"IHDR", ihdr) + c(b"IDAT", zlib.compress(raw, 9)) + c(b"IEND", b"")
-open("src-tauri/icons/icon.png", "wb").write(png(512, 512, 54, 163, 255, 255))
-'
-          fi
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
