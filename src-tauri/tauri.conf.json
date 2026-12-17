@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Simple IPTV Player",
+  "version": "0.1.0",
+  "identifier": "com.example.simpleiptvplayer",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Simple IPTV Player",
+        "width": 1180,
+        "height": 780
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all"
+  }
+}
